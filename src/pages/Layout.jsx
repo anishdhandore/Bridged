@@ -325,12 +325,14 @@ export default function Layout({ children, currentPageName }) {
               <p className="text-gray-300 text-sm leading-relaxed">
                 Bridged: A future beyond the game.
               </p>
-              <div className="mt-4">
-                  <a href={base44.agents.getWhatsAppConnectURL('bridged_assistant')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-[#DED4C4] transition-colors">
-                      <MessageSquare className="w-4 h-4" />
-                      Chat on WhatsApp
-                  </a>
-              </div>
+              {base44.agents?.getWhatsAppConnectURL && (
+                <div className="mt-4">
+                    <a href={base44.agents.getWhatsAppConnectURL('bridged_assistant')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-[#DED4C4] transition-colors">
+                        <MessageSquare className="w-4 h-4" />
+                        Chat on WhatsApp
+                    </a>
+                </div>
+              )}
             </div>
             
             <div className="md:col-start-2 lg:col-start-auto">
